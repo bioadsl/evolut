@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" role="img" aria-label="Sérum Ácido Hialurônico Gold">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="46%" r="68%">
+      <stop offset="0%" stop-color="#1E1B16"/>
+      <stop offset="52%" stop-color="#090F1E"/>
+      <stop offset="100%" stop-color="#04070D"/>
+    </radialGradient>
+    <linearGradient id="gold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFF0B8"/>
+      <stop offset="48%" stop-color="#F5B041"/>
+      <stop offset="100%" stop-color="#8A6114"/>
+    </linearGradient>
+    <linearGradient id="serum" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFE082" stop-opacity="0.72"/>
+      <stop offset="100%" stop-color="#B87A14" stop-opacity="0.92"/>
+    </linearGradient>
+  </defs>
+  <rect width="400" height="400" fill="url(#bg)"/>
+  <circle cx="200" cy="222" r="152" fill="#F5B041" opacity="0.18"/>
+  <ellipse cx="200" cy="328" rx="82" ry="13" fill="none" stroke="url(#gold)" stroke-width="1.5" opacity="0.5"/>
+  <!-- Conta-gotas -->
+  <path d="M188 68 Q200 56 212 68 L214 106 L186 106 Z" fill="#0F172A" stroke="#F5B041" stroke-width="1.2"/>
+  <rect x="176" y="106" width="48" height="22" rx="4" fill="url(#gold)"/>
+  <!-- Gota dourada suspensa no lado -->
+  <path d="M278 164 C288 182 292 192 288 200 C284 208 272 208 268 200 C264 192 268 182 278 164 Z" fill="url(#gold)" opacity="0.8"/>
+  <!-- Frasco vidro fosco -->
+  <path d="M178 128 L222 128 L226 146 L252 168 L252 298 Q252 320 230 320 L170 320 Q148 320 148 298 L148 168 L174 146 Z" fill="#0A1220" stroke="url(#gold)" stroke-width="1.8"/>
+  <!-- Líquido dourado -->
+  <path d="M153 206 Q176 198 200 206 T247 206 L247 296 Q247 314 228 314 L172 314 Q153 314 153 296 Z" fill="url(#serum)" opacity="0.45"/>
+  <!-- Micro partículas douradas -->
+  <g fill="#FFF0B8" opacity="0.8">
+    <circle cx="174" cy="276" r="2.2"/><circle cx="222" cy="292" r="2.5"/><circle cx="188" cy="298" r="1.8"/>
+  </g>
+  <!-- Rótulo minimalista -->
+  <rect x="156" y="192" width="88" height="84" rx="4" fill="#050810" fill-opacity="0.92" stroke="url(#gold)" stroke-width="1.4"/>
+  <text x="200" y="218" text-anchor="middle" fill="#F8FAFC" font-family="serif" font-size="13" font-weight="700" letter-spacing="2">SÉRUM</text>
+  <text x="200" y="236" text-anchor="middle" fill="#FFE082" font-family="sans-serif" font-size="9" font-weight="700" letter-spacing="1.6">HIALURÔNICO</text>
+  <line x1="174" y1="246" x2="226" y2="246" stroke="#00E5FF" stroke-width="1"/>
+  <text x="200" y="262" text-anchor="middle" fill="#CBD5E1" font-family="sans-serif" font-size="7.5" letter-spacing="1.4">GOLD 24K • 30ML</text>
+  <path d="M158 168 L158 294" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" opacity="0.22"/>
+</svg>

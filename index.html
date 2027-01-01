@@ -1,0 +1,805 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>EVOLUT | Catálogo Digital &amp; Importados Premium</title>
+  <meta
+    name="description"
+    content="Catálogo digital EVOLUT com suplementos, nootrópicos, perfumes importados e eletrônicos premium. Compre rápido com checkout inteligente direto pelo WhatsApp."
+  />
+  <meta name="theme-color" content="#04070D" />
+  <meta name="robots" content="index, follow" />
+
+  <!-- OpenGraph / Compartilhamento -->
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="pt_BR" />
+  <meta property="og:title" content="EVOLUT | Catálogo Digital &amp; Importados Premium" />
+  <meta
+    property="og:description"
+    content="Suplementos, nootrópicos, fragrâncias e eletrônicos premium com envio para todo o Brasil. Finalize seu pedido em 1 clique pelo WhatsApp."
+  />
+  <meta property="og:image" content="./evolut-logo.jpeg" />
+
+  <!-- Favicon SVG inline (molécula hexagonal dourada + hélice azul ciano) -->
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2304070D'/%3E%3Cpolygon points='32,8 52,20 52,44 32,56 12,44 12,20' fill='none' stroke='%23F5B041' stroke-width='3'/%3E%3Cpath d='M20 18 C32 26, 32 38, 44 46' fill='none' stroke='%2300E5FF' stroke-width='3.2' stroke-linecap='round'/%3E%3Cpath d='M44 18 C32 26, 32 38, 20 46' fill='none' stroke='%2300A8FF' stroke-width='3.2' stroke-linecap='round'/%3E%3Ccircle cx='32' cy='8' r='3.5' fill='%23FFE082'/%3E%3Ccircle cx='52' cy='44' r='3.5' fill='%2300E5FF'/%3E%3C/svg%3E"
+  />
+
+  <!-- Tipografia futurista e limpa -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="./css/style.css" />
+</head>
+<body>
+  <!-- Fundo animado leve em Canvas (dupla hélice DNA + anéis moleculares hexagonais) -->
+  <canvas id="dna-canvas" aria-hidden="true"></canvas>
+
+  <!-- Link de acessibilidade para pular direto ao catálogo -->
+  <a class="skip-link" href="#catalogo">Ir para o catálogo</a>
+
+  <!-- Cabeçalho fixo com Glassmorphism -->
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a href="#hero" class="brand-link" aria-label="EVOLUT - Voltar ao início">
+        <svg class="brand-emblem" viewBox="0 0 40 40" width="34" height="34" aria-hidden="true">
+          <polygon
+            points="20,3 35,11.5 35,28.5 20,37 5,28.5 5,11.5"
+            fill="rgba(0,168,255,0.08)"
+            stroke="url(#headerGold)"
+            stroke-width="2"
+          />
+          <path d="M12 12 C20 17, 20 23, 28 28" fill="none" stroke="#00E5FF" stroke-width="2.2" stroke-linecap="round" />
+          <path d="M28 12 C20 17, 20 23, 12 28" fill="none" stroke="#0051FF" stroke-width="2.2" stroke-linecap="round" />
+          <circle cx="20" cy="3" r="2.2" fill="#FFE082" />
+          <circle cx="35" cy="28.5" r="2.2" fill="#00E5FF" />
+          <defs>
+            <linearGradient id="headerGold" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#FFE082" />
+              <stop offset="100%" stop-color="#D4AF37" />
+            </linearGradient>
+          </defs>
+        </svg>
+        <span class="brand-wordmark">
+          <span class="brand-evo">EVO</span><span class="brand-lut">LUT</span>
+        </span>
+      </a>
+
+      <nav class="desktop-nav" aria-label="Navegação principal">
+        <a href="#catalogo" class="nav-link">Catálogo</a>
+        <button type="button" class="nav-link nav-link-btn" id="nav-featured-btn">Destaques</button>
+        <a href="#como-comprar" class="nav-link">Como Comprar</a>
+      </nav>
+
+      <div class="header-actions">
+        <button
+          type="button"
+          class="cart-trigger"
+          id="header-cart-btn"
+          aria-label="Abrir carrinho de compras"
+          aria-controls="cart-drawer"
+          aria-expanded="false"
+        >
+          <span class="cart-trigger-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="9" cy="21" r="1" />
+              <circle cx="20" cy="21" r="1" />
+              <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6" />
+            </svg>
+            <span class="cart-badge" id="header-cart-count">0</span>
+          </span>
+          <span class="cart-trigger-meta">
+            <span class="cart-trigger-label">Carrinho</span>
+            <span class="cart-trigger-total" id="header-cart-total">R$ 0,00</span>
+          </span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Banner -->
+    <section class="hero-section" id="hero">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <div class="hero-eyebrow">
+            <span class="eyebrow-dot" aria-hidden="true"></span>
+            <span>Catálogo Oficial • Envio para todo o Brasil</span>
+          </div>
+
+          <h1 class="hero-title">
+            Ciência, Performance &amp; <span class="text-gradient-gold">Importados</span>
+            de <span class="text-gradient-cyan">Alta Precisão</span>
+          </h1>
+
+          <p class="hero-subtitle">
+            Explore suplementos, nootrópicos, perfumes exclusivos e eletrônicos selecionados.
+            Monte seu carrinho em segundos e finalize com atendimento rápido direto no WhatsApp.
+          </p>
+
+          <div class="hero-ctas">
+            <a href="#catalogo" class="btn btn-gold btn-lg">
+              <span>Explorar Catálogo</span>
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                <path d="M5 12h14M13 5l7 7-7 7" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </a>
+            <button type="button" class="btn btn-cyan-outline btn-lg" id="hero-offers-btn">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+              <span>Ver Ofertas</span>
+            </button>
+          </div>
+
+          <div class="hero-perks" aria-label="Diferenciais EVOLUT">
+            <div class="perk-item">
+              <span class="perk-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                </svg>
+              </span>
+              <span>Originais Selecionados</span>
+            </div>
+            <div class="perk-item">
+              <span class="perk-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
+                </svg>
+              </span>
+              <span>Checkout no WhatsApp</span>
+            </div>
+            <button type="button" class="perk-item perk-coupon" id="hero-coupon-btn" title="Clique para copiar o cupom EVOLUT10">
+              <span class="perk-icon perk-icon-gold" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z" />
+                  <circle cx="7" cy="7" r="1" />
+                </svg>
+              </span>
+              <span>Cupom <strong>EVOLUT10</strong> (10% OFF)</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="hero-visual" aria-label="Identidade visual EVOLUT">
+          <div class="logo-orbital-ring ring-gold" aria-hidden="true"></div>
+          <div class="logo-orbital-ring ring-cyan" aria-hidden="true"></div>
+          <div class="hero-logo-frame">
+            <img
+              src="./evolut-logo.jpeg"
+              alt="Logo EVOLUT com anel molecular dourado e dupla hélice de DNA em azul neon"
+              class="hero-logo-img"
+              width="600"
+              height="600"
+              decoding="async"
+            />
+          </div>
+          <div class="floating-chip chip-gold" aria-hidden="true">
+            <span class="chip-dot"></span>
+            <span>+12 Itens em Estoque</span>
+          </div>
+          <div class="floating-chip chip-cyan" aria-hidden="true">
+            <span class="chip-dot"></span>
+            <span>PIX • Cartão • Dinheiro</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Divisor Molecular / DNA -->
+    <div class="section-divider" aria-hidden="true">
+      <svg viewBox="0 0 1200 64" preserveAspectRatio="none">
+        <defs>
+          <linearGradient id="divCyan" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#0051FF" stop-opacity="0" />
+            <stop offset="30%" stop-color="#00E5FF" stop-opacity="0.7" />
+            <stop offset="70%" stop-color="#00A8FF" stop-opacity="0.7" />
+            <stop offset="100%" stop-color="#0051FF" stop-opacity="0" />
+          </linearGradient>
+          <linearGradient id="divGold" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#F5B041" stop-opacity="0" />
+            <stop offset="50%" stop-color="#FFE082" stop-opacity="0.85" />
+            <stop offset="100%" stop-color="#D4AF37" stop-opacity="0" />
+          </linearGradient>
+        </defs>
+        <path d="M0 32 Q150 6 300 32 T600 32 T900 32 T1200 32" fill="none" stroke="url(#divCyan)" stroke-width="1.6" />
+        <path d="M0 32 Q150 58 300 32 T600 32 T900 32 T1200 32" fill="none" stroke="url(#divGold)" stroke-width="1.4" />
+        <polygon points="586,32 593,20 607,20 614,32 607,44 593,44" fill="#04070D" stroke="#F5B041" stroke-width="1.8" />
+        <circle cx="600" cy="32" r="4" fill="#00E5FF" />
+      </svg>
+    </div>
+
+    <!-- Seção Principal do Catálogo -->
+    <section class="catalog-section" id="catalogo" aria-labelledby="catalog-heading">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-kicker">Vitrine Digital</span>
+            <h2 class="section-title" id="catalog-heading">Catálogo <span class="text-gradient-gold">EVOLUT</span></h2>
+          </div>
+          <p class="section-count" id="results-count" aria-live="polite">Carregando produtos…</p>
+        </div>
+
+        <!-- Barra de Busca, Filtros e Ordenação -->
+        <div class="catalog-controls glass-panel">
+          <div class="controls-top-row">
+            <div class="search-field">
+              <svg class="search-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <circle cx="11" cy="11" r="8" />
+                <path d="m21 21-4.3-4.3" stroke-linecap="round" />
+              </svg>
+              <input
+                type="search"
+                id="search-input"
+                class="search-input"
+                placeholder="Buscar por nome, categoria ou benefício…"
+                autocomplete="off"
+                aria-label="Buscar produtos"
+              />
+              <button type="button" class="search-clear" id="search-clear" aria-label="Limpar busca" hidden>
+                &times;
+              </button>
+            </div>
+
+            <div class="sort-field">
+              <label for="sort-select" class="sort-label">Ordenar:</label>
+              <select id="sort-select" class="sort-select" aria-label="Ordenar produtos">
+                <option value="relevance">Relevância</option>
+                <option value="price-asc">Menor Preço</option>
+                <option value="price-desc">Maior Preço</option>
+                <option value="offers">Maiores Ofertas</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="category-pills" id="category-pills" role="tablist" aria-label="Filtrar por categoria">
+            <!-- Renderizado dinamicamente pelo js/app.js -->
+          </div>
+        </div>
+
+        <!-- Grid de Produtos -->
+        <div class="products-grid" id="products-grid" aria-live="polite">
+          <!-- Renderizado dinamicamente pelo js/app.js -->
+        </div>
+
+        <!-- Estado Vazio de Busca/Filtro -->
+        <div class="state-card glass-panel" id="empty-state" hidden>
+          <div class="state-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="38" height="38" fill="none" stroke="currentColor" stroke-width="1.6">
+              <circle cx="11" cy="11" r="8" />
+              <path d="m21 21-4.3-4.3M8 11h6" stroke-linecap="round" />
+            </svg>
+          </div>
+          <h3>Nenhum produto encontrado</h3>
+          <p>Tente buscar por outro termo ou limpe os filtros para ver todo o catálogo.</p>
+          <button type="button" class="btn btn-cyan-outline" id="reset-filters-btn">Limpar filtros</button>
+        </div>
+
+        <!-- Estado de Erro ao Carregar JSON -->
+        <div class="state-card glass-panel" id="error-state" hidden>
+          <div class="state-icon state-icon-error" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="38" height="38" fill="none" stroke="currentColor" stroke-width="1.6">
+              <circle cx="12" cy="12" r="10" />
+              <path d="M12 8v4M12 16h.01" stroke-linecap="round" />
+            </svg>
+          </div>
+          <h3>Não foi possível carregar o catálogo</h3>
+          <p id="error-state-message">Verifique se a página está sendo aberta via servidor local ou GitHub Pages.</p>
+          <button type="button" class="btn btn-gold" id="retry-load-btn">Tentar novamente</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Divisor Molecular / DNA -->
+    <div class="section-divider" aria-hidden="true">
+      <svg viewBox="0 0 1200 64" preserveAspectRatio="none">
+        <path d="M0 32 Q150 58 300 32 T600 32 T900 32 T1200 32" fill="none" stroke="url(#divCyan)" stroke-width="1.6" />
+        <path d="M0 32 Q150 6 300 32 T600 32 T900 32 T1200 32" fill="none" stroke="url(#divGold)" stroke-width="1.4" />
+        <polygon points="586,32 593,20 607,20 614,32 607,44 593,44" fill="#04070D" stroke="#00E5FF" stroke-width="1.8" />
+        <circle cx="600" cy="32" r="4" fill="#FFE082" />
+      </svg>
+    </div>
+
+    <!-- Como Comprar -->
+    <section class="steps-section" id="como-comprar" aria-labelledby="steps-heading">
+      <div class="container">
+        <div class="section-header section-header-center">
+          <span class="section-kicker">Simples &amp; Direto</span>
+          <h2 class="section-title" id="steps-heading">Como <span class="text-gradient-cyan">Comprar</span></h2>
+        </div>
+
+        <div class="steps-grid">
+          <article class="step-card glass-panel">
+            <span class="step-number">01</span>
+            <h3>Escolha no Catálogo</h3>
+            <p>Filtre por categoria, compare ofertas e clique em qualquer produto para ver detalhes e selecionar a quantidade.</p>
+          </article>
+          <article class="step-card glass-panel">
+            <span class="step-number">02</span>
+            <h3>Aplique seu Cupom</h3>
+            <p>Abra a gaveta do carrinho, ajuste seus itens e use o cupom <strong>EVOLUT10</strong> para garantir 10% de desconto imediato.</p>
+          </article>
+          <article class="step-card glass-panel">
+            <span class="step-number">03</span>
+            <h3>Finalize no WhatsApp</h3>
+            <p>Informe nome, entrega e pagamento. Geramos seu comprovante visual e o pedido formatado pronto para enviar.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Rodapé -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <span class="brand-wordmark">
+          <span class="brand-evo">EVO</span><span class="brand-lut">LUT</span>
+        </span>
+        <p>Catálogo digital de alta performance. Pedidos e cotações rápidas via WhatsApp.</p>
+      </div>
+
+      <div class="footer-meta">
+        <span class="footer-coupon-tag">Cupom ativo: <strong>EVOLUT10</strong></span>
+        <a href="#admin" class="footer-admin-link" id="footer-admin-link" aria-label="Abrir painel administrativo">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
+            <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+          </svg>
+          <span>Painel Admin</span>
+        </a>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <p>&copy; <span id="current-year">2027</span> EVOLUT. Todos os direitos reservados.</p>
+    </div>
+  </footer>
+
+  <!-- Barra de Navegação Inferior Mobile (otimizada para o polegar) -->
+  <nav class="mobile-bottom-bar" aria-label="Acesso rápido mobile">
+    <a href="#hero" class="mobile-bar-btn">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z" stroke-linejoin="round" />
+      </svg>
+      <span>Início</span>
+    </a>
+    <button type="button" class="mobile-bar-btn" id="mobile-search-btn">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <circle cx="11" cy="11" r="8" />
+        <path d="m21 21-4.3-4.3" stroke-linecap="round" />
+      </svg>
+      <span>Buscar</span>
+    </button>
+    <button type="button" class="mobile-bar-btn" id="mobile-offers-btn">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z" stroke-linecap="round" stroke-linejoin="round" />
+      </svg>
+      <span>Ofertas</span>
+    </button>
+    <button
+      type="button"
+      class="mobile-bar-btn mobile-bar-cart"
+      id="mobile-cart-btn"
+      aria-label="Abrir carrinho"
+      aria-controls="cart-drawer"
+    >
+      <span class="mobile-cart-icon-wrap">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <circle cx="9" cy="21" r="1" />
+          <circle cx="20" cy="21" r="1" />
+          <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6" />
+        </svg>
+        <span class="cart-badge mobile-badge" id="mobile-cart-count">0</span>
+      </span>
+      <span>Carrinho</span>
+    </button>
+  </nav>
+
+  <!-- 1. Modal de Detalhes do Produto -->
+  <div class="modal-backdrop" id="product-modal" hidden role="dialog" aria-modal="true" aria-labelledby="pm-title">
+    <div class="modal-dialog product-modal-dialog glass-panel">
+      <button type="button" class="modal-close" data-close-modal="product-modal" aria-label="Fechar detalhes do produto">&times;</button>
+      <div class="product-modal-grid">
+        <div class="pm-media">
+          <img id="pm-image" src="./assets/img/prod-01.svg" alt="" class="pm-image" />
+          <span class="product-badge pm-badge" id="pm-badge" hidden></span>
+        </div>
+
+        <div class="pm-info">
+          <span class="pm-category" id="pm-category"></span>
+          <h2 class="pm-title" id="pm-title"></h2>
+
+          <div class="pm-price-row">
+            <div class="pm-prices">
+              <span class="pm-price-old" id="pm-price-old" hidden></span>
+              <span class="pm-price-current" id="pm-price-current"></span>
+            </div>
+            <span class="discount-pill" id="pm-discount-pill" hidden></span>
+          </div>
+
+          <p class="pm-stock" id="pm-stock"></p>
+          <p class="pm-description" id="pm-description"></p>
+
+          <div class="pm-actions">
+            <div class="qty-stepper" aria-label="Selecionar quantidade">
+              <button type="button" class="qty-btn" id="pm-qty-minus" aria-label="Diminuir quantidade">−</button>
+              <input type="number" id="pm-qty-input" class="qty-input" value="1" min="1" max="99" aria-label="Quantidade" />
+              <button type="button" class="qty-btn" id="pm-qty-plus" aria-label="Aumentar quantidade">+</button>
+            </div>
+
+            <button type="button" class="btn btn-gold btn-add-modal" id="pm-add-btn">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                <path d="M12 5v14M5 12h14" stroke-linecap="round" />
+              </svg>
+              <span>Adicionar ao Carrinho</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. Gaveta Lateral (Drawer) do Carrinho + Checkout WhatsApp -->
+  <div class="drawer-overlay" id="cart-overlay" hidden></div>
+  <aside
+    class="cart-drawer"
+    id="cart-drawer"
+    aria-label="Carrinho de compras e checkout"
+    aria-hidden="true"
+  >
+    <div class="drawer-header">
+      <div>
+        <h2 class="drawer-title">Seu Carrinho</h2>
+        <p class="drawer-subtitle" id="drawer-item-summary">0 itens</p>
+      </div>
+      <div class="drawer-header-actions">
+        <button type="button" class="drawer-clear-btn" id="clear-cart-btn" hidden>Limpar</button>
+        <button type="button" class="modal-close drawer-close" id="close-cart-btn" aria-label="Fechar carrinho">&times;</button>
+      </div>
+    </div>
+
+    <div class="drawer-body">
+      <!-- Lista de Itens -->
+      <div class="cart-items" id="cart-items"></div>
+
+      <!-- Carrinho Vazio -->
+      <div class="cart-empty" id="cart-empty">
+        <svg viewBox="0 0 24 24" width="44" height="44" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+          <circle cx="9" cy="21" r="1" />
+          <circle cx="20" cy="21" r="1" />
+          <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6" />
+        </svg>
+        <p>Seu carrinho está vazio.</p>
+        <button type="button" class="btn btn-cyan-outline" id="empty-cart-browse-btn">Explorar produtos</button>
+      </div>
+
+      <!-- Cupom + Totais + Formulário de Checkout -->
+      <div class="cart-checkout-area" id="cart-checkout-area" hidden>
+        <div class="coupon-box">
+          <label for="coupon-input" class="field-label">Cupom de desconto</label>
+          <div class="coupon-row">
+            <input
+              type="text"
+              id="coupon-input"
+              class="text-input"
+              placeholder="Ex: EVOLUT10"
+              maxlength="24"
+              autocomplete="off"
+            />
+            <button type="button" class="btn btn-cyan-outline btn-sm" id="apply-coupon-btn">Aplicar</button>
+          </div>
+          <p class="coupon-feedback" id="coupon-feedback" aria-live="polite"></p>
+          <button type="button" class="coupon-remove-btn" id="remove-coupon-btn" hidden>Remover cupom aplicado</button>
+        </div>
+
+        <div class="cart-totals">
+          <div class="total-row">
+            <span>Subtotal</span>
+            <span id="cart-subtotal">R$ 0,00</span>
+          </div>
+          <div class="total-row total-discount" id="cart-discount-row" hidden>
+            <span id="cart-discount-label">Desconto</span>
+            <span id="cart-discount-value">− R$ 0,00</span>
+          </div>
+          <div class="total-row total-final">
+            <span>Total</span>
+            <span id="cart-total">R$ 0,00</span>
+          </div>
+        </div>
+
+        <form id="checkout-form" class="checkout-form" novalidate>
+          <h3 class="checkout-heading">Dados para Finalização</h3>
+
+          <div class="form-group">
+            <label for="customer-name" class="field-label">Nome completo *</label>
+            <input
+              type="text"
+              id="customer-name"
+              name="customerName"
+              class="text-input"
+              placeholder="Seu nome"
+              required
+              minlength="2"
+              autocomplete="name"
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="customer-location" class="field-label">CEP / Cidade *</label>
+            <input
+              type="text"
+              id="customer-location"
+              name="customerLocation"
+              class="text-input"
+              placeholder="Ex: 01310-100 / São Paulo - SP"
+              required
+              minlength="3"
+              autocomplete="postal-code"
+            />
+          </div>
+
+          <div class="form-row-2">
+            <div class="form-group">
+              <label for="delivery-method" class="field-label">Forma de entrega *</label>
+              <select id="delivery-method" name="deliveryMethod" class="text-input" required>
+                <option value="Envio / Entrega">Envio / Entrega</option>
+                <option value="Retirada no Local">Retirada no Local</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="payment-method" class="field-label">Pagamento *</label>
+              <select id="payment-method" name="paymentMethod" class="text-input" required>
+                <option value="PIX">PIX</option>
+                <option value="Cartão de Crédito">Cartão de Crédito</option>
+                <option value="Dinheiro">Dinheiro</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="order-notes" class="field-label">Observações (opcional)</label>
+            <textarea
+              id="order-notes"
+              name="orderNotes"
+              class="text-input text-area"
+              rows="2"
+              placeholder="Ex: Troco para R$ 200, horário preferido…"
+              maxlength="300"
+            ></textarea>
+          </div>
+
+          <p class="form-error" id="checkout-error" role="alert" hidden></p>
+
+          <button type="submit" class="btn btn-gold btn-block btn-whatsapp">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
+            </svg>
+            <span>Finalizar Pedido no WhatsApp</span>
+          </button>
+        </form>
+      </div>
+    </div>
+  </aside>
+
+  <!-- 3. Modal Comprovante Visual do Pedido -->
+  <div class="modal-backdrop" id="receipt-modal" hidden role="dialog" aria-modal="true" aria-labelledby="receipt-title">
+    <div class="modal-dialog receipt-dialog glass-panel">
+      <button type="button" class="modal-close" data-close-modal="receipt-modal" aria-label="Fechar comprovante">&times;</button>
+
+      <div class="receipt-card" id="receipt-card">
+        <div class="receipt-header">
+          <span class="brand-wordmark">
+            <span class="brand-evo">EVO</span><span class="brand-lut">LUT</span>
+          </span>
+          <span class="receipt-status">Pedido Gerado</span>
+        </div>
+
+        <h2 class="receipt-title" id="receipt-title">Comprovante do Pedido</h2>
+        <div class="receipt-meta">
+          <span>Código: <strong id="receipt-code">EVL-0000</strong></span>
+          <span id="receipt-datetime"></span>
+        </div>
+
+        <div class="receipt-divider"></div>
+
+        <div class="receipt-items" id="receipt-items"></div>
+
+        <div class="receipt-divider"></div>
+
+        <div class="receipt-totals">
+          <div class="total-row">
+            <span>Subtotal</span>
+            <span id="receipt-subtotal"></span>
+          </div>
+          <div class="total-row total-discount" id="receipt-discount-row" hidden>
+            <span id="receipt-discount-label"></span>
+            <span id="receipt-discount-value"></span>
+          </div>
+          <div class="total-row total-final">
+            <span>Total</span>
+            <span id="receipt-total"></span>
+          </div>
+        </div>
+
+        <div class="receipt-divider"></div>
+
+        <div class="receipt-customer" id="receipt-customer"></div>
+      </div>
+
+      <div class="receipt-actions">
+        <a
+          href="#"
+          id="receipt-whatsapp-link"
+          class="btn btn-gold btn-block"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Abrir no WhatsApp
+        </a>
+        <div class="receipt-actions-row">
+          <button type="button" class="btn btn-cyan-outline" id="receipt-copy-btn">Copiar Resumo</button>
+          <button type="button" class="btn btn-ghost" id="receipt-new-order-btn">Novo Pedido (Limpar)</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 4. Modal Painel Administrativo (#admin) -->
+  <div class="modal-backdrop" id="admin-modal" hidden role="dialog" aria-modal="true" aria-labelledby="admin-heading">
+    <div class="modal-dialog admin-dialog glass-panel">
+      <button type="button" class="modal-close" id="admin-close-btn" aria-label="Fechar painel administrativo">&times;</button>
+
+      <!-- Tela de Login Admin -->
+      <div class="admin-login" id="admin-login-view">
+        <div class="admin-login-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.8">
+            <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
+            <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+          </svg>
+        </div>
+        <h2 id="admin-heading">Painel Administrativo</h2>
+        <p>Gerencie produtos visualmente e exporte o arquivo <code>produtos.json</code> pronto para subir no GitHub Pages.</p>
+
+        <form id="admin-login-form" class="admin-login-form">
+          <label for="admin-password-input" class="field-label">Senha de acesso</label>
+          <input
+            type="password"
+            id="admin-password-input"
+            class="text-input"
+            placeholder="Digite a senha do lojista"
+            autocomplete="current-password"
+            required
+          />
+          <p class="form-error" id="admin-login-error" role="alert" hidden></p>
+          <button type="submit" class="btn btn-gold btn-block">Entrar no Painel</button>
+          <p class="admin-hint">Dica padrão: <code>evolut2026</code> (configurável em <code>js/app.js</code>)</p>
+        </form>
+      </div>
+
+      <!-- Workspace Admin -->
+      <div class="admin-workspace" id="admin-workspace-view" hidden>
+        <div class="admin-topbar">
+          <div>
+            <h2>Gerenciador de Catálogo <span class="text-gradient-gold">EVOLUT</span></h2>
+            <p class="admin-topbar-sub">
+              Alterações refletem na vitrine imediatamente. Exporte para salvar no GitHub.
+            </p>
+          </div>
+          <div class="admin-topbar-actions">
+            <button type="button" class="btn btn-cyan-outline btn-sm" id="admin-new-btn">+ Novo Produto</button>
+            <label class="btn btn-ghost btn-sm admin-import-label">
+              Importar JSON
+              <input type="file" id="admin-import-input" accept=".json,application/json" hidden />
+            </label>
+            <button type="button" class="btn btn-ghost btn-sm" id="admin-copy-json-btn">Copiar JSON</button>
+            <button type="button" class="btn btn-gold btn-sm" id="admin-export-btn">Exportar produtos.json</button>
+            <button type="button" class="btn btn-danger-ghost btn-sm" id="admin-logout-btn">Sair</button>
+          </div>
+        </div>
+
+        <div class="admin-grid">
+          <!-- Lista de Produtos -->
+          <div class="admin-list-col">
+            <input
+              type="search"
+              id="admin-search-input"
+              class="text-input"
+              placeholder="Filtrar produtos no painel…"
+              aria-label="Filtrar produtos no painel"
+            />
+            <div class="admin-product-list" id="admin-product-list"></div>
+          </div>
+
+          <!-- Formulário de Edição/Cadastro -->
+          <form id="admin-product-form" class="admin-form-col">
+            <div class="admin-form-head">
+              <h3 id="admin-form-title">Novo Produto</h3>
+              <span class="admin-editing-id" id="admin-editing-id"></span>
+            </div>
+
+            <div class="admin-preview-row">
+              <img id="adm-preview" src="./assets/img/prod-01.svg" alt="Preview do produto" class="admin-preview-img" />
+              <div class="form-group flex-1">
+                <label for="adm-image" class="field-label">Caminho ou URL da imagem *</label>
+                <input
+                  type="text"
+                  id="adm-image"
+                  class="text-input"
+                  placeholder="./assets/img/prod-01.svg ou https://..."
+                  required
+                />
+              </div>
+            </div>
+
+            <div class="form-row-2">
+              <div class="form-group">
+                <label for="adm-id" class="field-label">ID *</label>
+                <input type="text" id="adm-id" class="text-input" placeholder="evolut-013" required />
+              </div>
+              <div class="form-group">
+                <label for="adm-category" class="field-label">Categoria *</label>
+                <input type="text" id="adm-category" class="text-input" list="adm-category-list" placeholder="Ex: Perfumes Importados" required />
+                <datalist id="adm-category-list"></datalist>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="adm-name" class="field-label">Nome do produto *</label>
+              <input type="text" id="adm-name" class="text-input" placeholder="Nome comercial do produto" required />
+            </div>
+
+            <div class="form-group">
+              <label for="adm-description" class="field-label">Descrição *</label>
+              <textarea id="adm-description" class="text-input text-area" rows="3" placeholder="Detalhes, especificações e benefícios" required></textarea>
+            </div>
+
+            <div class="form-row-3">
+              <div class="form-group">
+                <label for="adm-price-orig" class="field-label">Preço original *</label>
+                <input type="number" id="adm-price-orig" class="text-input" step="0.01" min="0" required />
+              </div>
+              <div class="form-group">
+                <label for="adm-price-promo" class="field-label">Preço promocional</label>
+                <input type="number" id="adm-price-promo" class="text-input" step="0.01" min="0" placeholder="Opcional" />
+              </div>
+              <div class="form-group">
+                <label for="adm-stock" class="field-label">Estoque *</label>
+                <input type="number" id="adm-stock" class="text-input" step="1" min="0" required />
+              </div>
+            </div>
+
+            <div class="form-row-2 align-center">
+              <div class="form-group">
+                <label for="adm-badge" class="field-label">Badge (opcional)</label>
+                <input type="text" id="adm-badge" class="text-input" placeholder="Ex: Mais Vendido, Lançamento" />
+              </div>
+              <label class="checkbox-field">
+                <input type="checkbox" id="adm-featured" />
+                <span>Produto em destaque</span>
+              </label>
+            </div>
+
+            <div class="admin-form-actions">
+              <button type="submit" class="btn btn-gold" id="admin-save-btn">Salvar Produto</button>
+              <button type="button" class="btn btn-ghost" id="admin-reset-form-btn">Limpar</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toasts de Feedback -->
+  <div class="toast-container" id="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>

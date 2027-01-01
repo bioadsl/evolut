@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" role="img" aria-label="NAD+ Longevity Cellular">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="46%" r="68%">
+      <stop offset="0%" stop-color="#0E1D34"/>
+      <stop offset="55%" stop-color="#060C18"/>
+      <stop offset="100%" stop-color="#04070D"/>
+    </radialGradient>
+    <linearGradient id="gold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFE082"/>
+      <stop offset="50%" stop-color="#F5B041"/>
+      <stop offset="100%" stop-color="#9B6F18"/>
+    </linearGradient>
+    <linearGradient id="glass" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#0A1A30" stop-opacity="0.9"/>
+      <stop offset="35%" stop-color="#1E467A" stop-opacity="0.55"/>
+      <stop offset="65%" stop-color="#0D2240" stop-opacity="0.8"/>
+      <stop offset="100%" stop-color="#061224" stop-opacity="0.95"/>
+    </linearGradient>
+    <linearGradient id="liquid" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#00E5FF" stop-opacity="0.75"/>
+      <stop offset="100%" stop-color="#0051FF" stop-opacity="0.85"/>
+    </linearGradient>
+  </defs>
+  <rect width="400" height="400" fill="url(#bg)"/>
+  <circle cx="200" cy="210" r="145" fill="#00E5FF" opacity="0.1"/>
+  <!-- Anéis atômicos orbitais -->
+  <g fill="none" stroke-width="1.3">
+    <ellipse cx="200" cy="210" rx="135" ry="52" transform="rotate(-24 200 210)" stroke="#00E5FF" opacity="0.4"/>
+    <ellipse cx="200" cy="210" rx="135" ry="52" transform="rotate(24 200 210)" stroke="#F5B041" opacity="0.4"/>
+  </g>
+  <circle cx="90" cy="162" r="4" fill="#00E5FF"/>
+  <circle cx="312" cy="252" r="4" fill="#FFE082"/>
+  <ellipse cx="200" cy="322" rx="82" ry="13" fill="none" stroke="url(#gold)" stroke-width="1.4" opacity="0.5"/>
+  <!-- Ampola/Frasco científico -->
+  <rect x="172" y="82" width="56" height="24" rx="5" fill="url(#gold)"/>
+  <rect x="166" y="104" width="68" height="10" rx="3" fill="#CBD5E1"/>
+  <path d="M168 114 L168 136 L142 162 L142 296 Q142 318 164 318 L236 318 Q258 318 258 296 L258 162 L232 136 L232 114 Z" fill="url(#glass)" stroke="#00E5FF" stroke-opacity="0.6" stroke-width="1.6"/>
+  <!-- Líquido luminescente -->
+  <path d="M148 228 Q174 220 200 228 T252 228 L252 295 Q252 312 234 312 L166 312 Q148 312 148 295 Z" fill="url(#liquid)" opacity="0.55"/>
+  <!-- Rótulo clean -->
+  <rect x="150" y="172" width="100" height="96" rx="6" fill="#050A14" fill-opacity="0.92" stroke="url(#gold)" stroke-width="1.4"/>
+  <text x="200" y="206" text-anchor="middle" fill="#F8FAFC" font-family="sans-serif" font-size="22" font-weight="900" letter-spacing="1">NAD<tspan fill="#00E5FF">+</tspan></text>
+  <line x1="168" y1="216" x2="232" y2="216" stroke="url(#gold)" stroke-width="1.2"/>
+  <text x="200" y="233" text-anchor="middle" fill="#F5B041" font-family="sans-serif" font-size="9" font-weight="700" letter-spacing="1.6">LONGEVITY</text>
+  <text x="200" y="248" text-anchor="middle" fill="#CBD5E1" font-family="sans-serif" font-size="7.5" letter-spacing="1">CELLULAR 500MG</text>
+  <path d="M158 158 L158 286" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" opacity="0.22"/>
+</svg>

@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" role="img" aria-label="NeuroFocus Alpha-GPC">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="45%" r="65%">
+      <stop offset="0%" stop-color="#0F1C36"/>
+      <stop offset="55%" stop-color="#070D19"/>
+      <stop offset="100%" stop-color="#04070D"/>
+    </radialGradient>
+    <radialGradient id="glowCyan" cx="50%" cy="52%" r="42%">
+      <stop offset="0%" stop-color="#00E5FF" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#00E5FF" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="gold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFE082"/>
+      <stop offset="50%" stop-color="#F5B041"/>
+      <stop offset="100%" stop-color="#9A721A"/>
+    </linearGradient>
+    <linearGradient id="bottle" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#0A1222"/>
+      <stop offset="28%" stop-color="#1A2942"/>
+      <stop offset="55%" stop-color="#0D1628"/>
+      <stop offset="82%" stop-color="#1D3152"/>
+      <stop offset="100%" stop-color="#070C17"/>
+    </linearGradient>
+    <linearGradient id="cyan" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#0051FF"/>
+      <stop offset="50%" stop-color="#00E5FF"/>
+      <stop offset="100%" stop-color="#00A8FF"/>
+    </linearGradient>
+  </defs>
+  <rect width="400" height="400" fill="url(#bg)"/>
+  <circle cx="200" cy="215" r="165" fill="url(#glowCyan)"/>
+  <!-- Anéis moleculares -->
+  <g stroke="url(#gold)" stroke-width="1.5" fill="none" opacity="0.35">
+    <polygon points="86,105 112,90 138,105 138,135 112,150 86,135"/>
+    <polygon points="274,240 298,226 322,240 322,268 298,282 274,268"/>
+  </g>
+  <g fill="#FFE082" opacity="0.6">
+    <circle cx="112" cy="90" r="3"/><circle cx="138" cy="135" r="2.5"/><circle cx="298" cy="226" r="3"/>
+  </g>
+  <!-- Base orbital -->
+  <ellipse cx="200" cy="322" rx="95" ry="16" fill="none" stroke="url(#cyan)" stroke-width="1.6" opacity="0.5"/>
+  <ellipse cx="200" cy="322" rx="68" ry="10" fill="#00E5FF" opacity="0.08"/>
+  <!-- Tampa metálica -->
+  <rect x="150" y="76" width="100" height="44" rx="8" fill="url(#gold)"/>
+  <rect x="156" y="80" width="12" height="36" rx="4" fill="#FFF4C2" opacity="0.45"/>
+  <rect x="148" y="114" width="104" height="6" rx="3" fill="#7D5A10"/>
+  <!-- Corpo do frasco -->
+  <path d="M142 128 Q142 118 154 118 L246 118 Q258 118 258 128 L266 150 L266 300 Q266 320 246 320 L154 320 Q134 320 134 300 L134 150 Z" fill="url(#bottle)" stroke="url(#gold)" stroke-opacity="0.45" stroke-width="1.5"/>
+  <!-- Reflexo lateral -->
+  <path d="M147 156 L147 294" stroke="#E2E8F0" stroke-width="3" stroke-linecap="round" opacity="0.18"/>
+  <!-- Rótulo -->
+  <rect x="142" y="168" width="116" height="114" rx="6" fill="#060B15" stroke="url(#gold)" stroke-width="1.5"/>
+  <rect x="142" y="176" width="116" height="2" fill="url(#cyan)"/>
+  <polygon points="200,188 214,196 214,212 200,220 186,212 186,196" fill="none" stroke="url(#gold)" stroke-width="1.8"/>
+  <circle cx="200" cy="204" r="4" fill="#00E5FF"/>
+  <text x="200" y="242" text-anchor="middle" fill="#F8FAFC" font-family="sans-serif" font-size="14" font-weight="800" letter-spacing="1.5">NEURO</text>
+  <text x="200" y="259" text-anchor="middle" fill="#F5B041" font-family="sans-serif" font-size="11" font-weight="700" letter-spacing="2">ALPHA-GPC</text>
+  <text x="200" y="274" text-anchor="middle" fill="#00E5FF" font-family="sans-serif" font-size="7.5" letter-spacing="1.2">60 CÁPSULAS • EVOLUT</text>
+  <!-- Cápsulas flutuando -->
+  <g transform="translate(96,265) rotate(-28)">
+    <rect x="0" y="0" width="38" height="16" rx="8" fill="url(#gold)"/>
+    <rect x="19" y="0" width="19" height="16" rx="8" fill="#0A182E" stroke="#00E5FF" stroke-width="1"/>
+  </g>
+  <g transform="translate(274,142) rotate(32)">
+    <rect x="0" y="0" width="34" height="14" rx="7" fill="url(#cyan)"/>
+    <rect x="17" y="0" width="17" height="14" rx="7" fill="#D4AF37"/>
+  </g>
+</svg>

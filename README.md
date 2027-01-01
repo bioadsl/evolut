@@ -1,68 +1,84 @@
-# 🧬 EVOLUT — Catálogo Digital & Vitrine E-commerce
+# EVOLUT — Catálogo Digital & E-commerce via WhatsApp
 
-Vitrine digital de alta conversão com fechamento de pedidos integrado ao **WhatsApp**, desenvolvida em HTML5, CSS3 e JavaScript puro (Vanilla JS) para hospedagem gratuita e instantânea no **GitHub Pages**.
+Aplicação web estática completa em **HTML5, CSS3 e JavaScript puro modular (ES Modules)**, sem necessidade de backend ou banco de dados tradicional. Pronta para hospedagem gratuita no **GitHub Pages** (inclusive em subdiretórios `usuario.github.io/repositorio/`).
 
-O projeto combina uma experiência de compra fluida com uma identidade visual **Dark Sci-Fi**, inspirada em estruturas moleculares hexagonais douradas e fitas de dupla hélice de ácidos nucleicos em azul neon.
+## Recursos Incluídos
 
----
+- **Identidade Visual "Universo Atômico & Ácidos Nucleicos":** tema dark profundo (`#04070D` a `#0A0F1C`) com destaques bi-cromáticos em dourado metálico (`#F5B041`, `#D4AF37`, `#FFE082`) e azul elétrico/ciano neon (`#00A8FF`, `#00E5FF`).
+- **Fundo Animado Leve em Canvas (`js/dna-bg.js`):** dupla hélice de DNA, anéis moleculares hexagonais dourados e partículas atômicas suaves (pausa automaticamente em segundo plano e respeita `prefers-reduced-motion`).
+- **Catálogo Dinâmico via JSON (`data/produtos.json`):** 12 produtos de exemplo com ilustrações vetoriais SVG em `assets/img/`.
+- **Busca, Filtros e Ordenação Instantânea:** busca sem acentuação em tempo real, pills de categoria com destaque ciano neon e ordenação por Relevância, Menor Preço, Maior Preço e Maiores Ofertas.
+- **Modal de Detalhes do Produto:** foto ampliada, badge, desconto, status de estoque e seletor de quantidade.
+- **Carrinho Persistente (`localStorage`):** gaveta lateral deslizante, ajuste `+`/`-`, remoção de itens e cupons de desconto funcionais.
+- **Checkout Inteligente via WhatsApp + Comprovante Visual:** formulário rápido com geração automática de comprovante visual, código do pedido, botão para copiar resumo e abertura direta em `https://wa.me/...`.
+- **Painel Administrativo (`#admin`):** interface visual protegida por senha simples para cadastrar, editar, duplicar, excluir e importar produtos, com botão **"Exportar produtos.json"** para atualizar o repositório no GitHub sem erros manuais.
+- **Responsividade Mobile-First (incluindo telas dobráveis):** layout fluido de `280px` até ultrawide com barra de navegação inferior otimizada para o polegar no mobile.
 
-## ✨ Funcionalidades
-
-- **Catálogo Dinâmico via JSON:** Carregamento rápido dos produtos a partir de `data/produtos.json`, sem necessidade de banco de dados ou backend.
-- **Busca e Filtros em Tempo Real:** Pesquisa instantânea por nome/descrição, filtros por categoria e ordenação por preço ou relevância.
-- **Carrinho Persistente (`localStorage`):** Gaveta lateral interativa com controle de quantidades, cálculo automático de subtotal e suporte a cupons de desconto (ex.: `EVOLUT10`).
-- **Checkout Inteligente via WhatsApp:** Coleta dados essenciais (nome, cidade/CEP, entrega e pagamento) e gera automaticamente uma mensagem formatada com o resumo completo do pedido direto no WhatsApp do lojista.
-- **Painel Admin Gerador de JSON (`#admin`):** Interface visual integrada para cadastrar ou editar produtos e exportar o arquivo `produtos.json` atualizado pronto para commit.
-- **Design Responsivo & Mobile-First:** Layout adaptável para smartphones (incluindo telas dobráveis), tablets e desktops, com efeitos de *glassmorphism* e partículas atômicas leves em 60fps.
-
----
-
-## 🗂️ Estrutura do Projeto
+## Estrutura de Arquivos
 
 ```text
 evolut/
-├── index.html          # Estrutura principal, SEO e modais
+├── index.html          # Estrutura semântica, SEO, OpenGraph e favicon SVG
 ├── css/
-│   └── style.css       # Tema dark, variáveis de cor, glassmorphism e responsividade
+│   └── style.css       # Paleta, Glassmorphism, layout responsivo e modais
 ├── js/
-│   ├── app.js          # Lógica do catálogo, filtros, carrinho e link do WhatsApp
-│   └── dna-bg.js       # Animação de fundo (partículas atômicas e hélice de DNA)
+│   ├── app.js          # Catálogo, filtros, carrinho, cupons, checkout e #admin
+│   └── dna-bg.js       # Animação sutil de dupla hélice de DNA e moléculas
 ├── data/
-│   └── produtos.json   # Base de dados dos produtos da loja
-└── README.md           # Documentação do projeto
+│   └── produtos.json   # Base inicial de produtos (12 itens)
+├── assets/
+│   └── img/            # Ilustrações SVG dos produtos (prod-01.svg a prod-12.svg)
+├── evolut-logo.jpeg    # Logomarca oficial exibida no Hero e OpenGraph
+└── README.md
 ```
 
----
+## Configuração Rápida
 
-## 🚀 Como Configurar e Publicar no GitHub Pages
+Abra o arquivo `js/app.js` e edite o objeto `CONFIG` logo no início:
 
-1. **Faça um Fork ou Clone** este repositório:
-   ```bash
-   git clone https://github.com
-   ```
-2. **Configure o WhatsApp da Loja:**
-   Abra o arquivo `js/app.js` e altere a constante do número de atendimento (com DDI + DDD, apenas números):
-   ```javascript
-   const WHATSAPP_NUMBER = "5561999999999";
-   ```
-3. **Adicione seus Produtos:**
-   Edite diretamente o arquivo `data/produtos.json` ou acesse `index.html#admin` no navegador para usar o gerador visual e baixar o JSON atualizado.
-4. **Ative o GitHub Pages:**
-   - Acesse **Settings** > **Pages** no seu repositório.
-   - Em **Build and deployment**, selecione `Deploy from a branch`.
-   - Escolha a branch `main` e a pasta `/ (root)`, depois clique em **Save**.
+```js
+const CONFIG = {
+  storeName: 'EVOLUT',
+  // DDI (55) + DDD + Número, apenas dígitos (sem +, espaços ou traços)
+  whatsappNumber: '5511999999999',
+  // Senha simples do painel #admin
+  adminPassword: 'evolut2026',
+  productsUrl: './data/produtos.json',
+  coupons: {
+    EVOLUT10: { type: 'percent', value: 10, minSubtotal: 0, label: '10% OFF' },
+    EVOLUT15: { type: 'percent', value: 15, minSubtotal: 500, label: '15% OFF acima de R$ 500' },
+    DNAVIP: { type: 'fixed', value: 30, minSubtotal: 200, label: 'R$ 30 OFF acima de R$ 200' },
+  },
+};
+```
 
----
+> **Nota de Segurança:** como o site é 100% estático (sem backend), a senha do `#admin` serve apenas para evitar acessos acidentais à tela de edição local e **não protege dados sensíveis**. Nunca coloque tokens privados, chaves de API ou informações confidenciais no código front-end.
 
-## 🛠️ Tecnologias Utilizadas
+## Como Atualizar os Produtos pelo Painel `#admin`
 
-- **HTML5 Semântico**
-- **CSS3** (Custom Properties, Flexbox, Grid, Glassmorphism)
-- **JavaScript ES6+** (Modular, Fetch API, LocalStorage, WhatsApp Deep Linking)
-- **HTML5 Canvas / SVG** (Animações moleculares leves)
+1. Acesse a URL da sua vitrine com `#admin` no final (ex.: `https://bioadsl.github.io/evolut/#admin`) ou clique em **Painel Admin** no rodapé.
+2. Digite a senha configurada (padrão: `evolut2026`).
+3. Cadastre, edite, duplique ou exclua produtos visualmente (as mudanças aparecem na vitrine na hora).
+4. Clique em **Exportar produtos.json** para baixar o arquivo atualizado.
+5. No GitHub, abra a pasta `data/` e substitua o arquivo `produtos.json` fazendo commit na branch principal.
 
----
+## Como Publicar Gratuitamente no GitHub Pages
 
-## 📄 Licença
+1. Crie um repositório público no GitHub (ex.: `evolut-catalogo`).
+2. Envie todos os arquivos deste projeto mantendo a estrutura de pastas (`index.html` na raiz).
+3. No repositório, acesse **Settings → Pages**.
+4. Em **Build and deployment**, selecione:
+   - **Source:** `Deploy from a branch`
+   - **Branch:** `main` e pasta `/ (root)`
+5. Clique em **Save**. Em cerca de 1 minuto seu catálogo estará no ar em `https://bioadsl.github.io/evolut/`.
 
-Este projeto está sob a licença MIT. Sinta-se livre para usar, modificar e adaptar para o seu negócio.
+## Como Testar Localmente
+
+Por usar `fetch('./data/produtos.json')` e ES Modules, abra o projeto via servidor HTTP local (não via `file://`):
+
+- **Com Python:**
+  ```bash
+  python -m http.server 8000
+  ```
+  Acesse `http://localhost:8000`.
+- **Ou pelo Laragon:** coloque a pasta em `C:\laragon\www\evolut` e acesse `http://localhost/evolut/`.

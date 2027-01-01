@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" role="img" aria-label="Gold Elixir Reserve 100ml">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="46%" r="68%">
+      <stop offset="0%" stop-color="#271C0B"/>
+      <stop offset="52%" stop-color="#0B0F1A"/>
+      <stop offset="100%" stop-color="#04070D"/>
+    </radialGradient>
+    <linearGradient id="goldBody" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFF2BD"/>
+      <stop offset="30%" stop-color="#F5B041"/>
+      <stop offset="68%" stop-color="#B8861B"/>
+      <stop offset="100%" stop-color="#5C3F08"/>
+    </linearGradient>
+    <linearGradient id="darkPlate" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#111827"/>
+      <stop offset="100%" stop-color="#04070D"/>
+    </linearGradient>
+  </defs>
+  <rect width="400" height="400" fill="url(#bg)"/>
+  <circle cx="200" cy="212" r="158" fill="#F5B041" opacity="0.2"/>
+  <ellipse cx="200" cy="328" rx="94" ry="14" fill="none" stroke="#FFE082" stroke-width="1.5" opacity="0.5"/>
+  <!-- Tampa diamante -->
+  <polygon points="200,66 232,96 220,128 180,128 168,96" fill="url(#goldBody)" stroke="#FFF4C2" stroke-width="1"/>
+  <rect x="178" y="128" width="44" height="10" rx="2" fill="#0F172A"/>
+  <!-- Frasco lapidado dourado -->
+  <polygon points="146,138 254,138 282,190 264,316 136,316 118,190" fill="url(#goldBody)" stroke="#FFF0B8" stroke-opacity="0.7" stroke-width="1.5"/>
+  <!-- Faceta interna escura -->
+  <polygon points="154,152 246,152 266,192 252,302 148,302 134,192" fill="url(#darkPlate)" opacity="0.88"/>
+  <path d="M160 162 L144 194 L156 292" stroke="#FFE082" stroke-width="2" fill="none" opacity="0.35"/>
+  <!-- Tipografia gravada -->
+  <polygon points="200,174 214,182 214,198 200,206 186,198 186,182" fill="none" stroke="#F5B041" stroke-width="1.6"/>
+  <text x="200" y="232" text-anchor="middle" fill="#FFE082" font-family="serif" font-size="16" font-weight="700" letter-spacing="3">GOLD</text>
+  <text x="200" y="252" text-anchor="middle" fill="#F8FAFC" font-family="serif" font-size="14" font-weight="700" letter-spacing="2.4">ELIXIR</text>
+  <line x1="168" y1="262" x2="232" y2="262" stroke="#00E5FF" stroke-width="1" opacity="0.8"/>
+  <text x="200" y="278" text-anchor="middle" fill="#CBD5E1" font-family="sans-serif" font-size="7.5" letter-spacing="1.6">RESERVE • 100ML</text>
+</svg>
