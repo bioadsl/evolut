@@ -82,3 +82,7 @@ Por usar `fetch('./data/produtos.json')` e ES Modules, abra o projeto via servid
   ```
   Acesse `http://localhost:8000`.
 - **Ou pelo Laragon:** coloque a pasta em `C:\laragon\www\evolut` e acesse `http://localhost/evolut/`.
+
+## Créditos
+
+Quer um sistema para seu negócio? [Conheça a Nexus Studio](https://nexusstudioapps.github.io/nexusstudio/)
